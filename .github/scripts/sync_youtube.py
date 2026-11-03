@@ -42,7 +42,7 @@ def fmt_date(d):
 
 
 def parse_title(raw, published):
-    parts = [p.strip() for p in re.split(r"\s+-\s+", raw) if p.strip()]
+    parts = [p.strip() for p in re.split(r"\s+[-\u2013\u2014|]\s+|\s{2,}", raw) if p.strip()]
     artist = [p for p in parts if re.search(r"\blucy\b", p, re.I)]
     rest = [p for p in parts if p not in artist]
     others = []
