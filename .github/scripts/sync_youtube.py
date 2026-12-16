@@ -52,6 +52,12 @@ def parse_title(raw, published):
     title = rest[0] if rest else raw
     when, where = fmt_date(published), []
     for p in rest[1:]:
+        m = DATE_RX.search(p)
+        if m:
+            try:
+                when = fmt_date(datetime.strptime(re.sub(r"[,.]", "", m.group(0))[:3].title() + " " + " ".join(re.sub(r"[,.]", "", m.group(0)).split()[1:]), "%b %d %Y"))
+            except ValueError:
+                pass
         p = DATE_RX.sub("", p).strip(" ,")  # dates in titles are dropped; upload date is used
         if p:
             where.append(p)
